@@ -86,6 +86,33 @@
           "max_records": 500
         }
       ]
+    },
+    {
+      "slug": "leistungen-uebersicht",
+      "component": "Leistungsuebersicht",
+      "title": "Was wir können",
+      "endpoints": [
+        {
+          "entity": "mitarbeiter",
+          "op": "list",
+          "fields": [
+            "berufsgruppe"
+          ],
+          "scope": "r.v_aktiv == True",
+          "scope_description": "zeigt nur aktive Mitarbeiter (nur die Berufsgruppe, keine Namen oder Kontaktdaten)",
+          "max_records": 500
+        },
+        {
+          "entity": "lagerartikel",
+          "op": "list",
+          "fields": [
+            "bezeichnung",
+            "kategorie",
+            "foto"
+          ],
+          "max_records": 500
+        }
+      ]
     }
   ]
 }

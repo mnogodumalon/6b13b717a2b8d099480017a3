@@ -98,16 +98,7 @@
             "nachname",
             "berufsgruppe"
           ],
-          "filter": {
-            "mode": "all",
-            "conditions": [
-              {
-                "op": "eq",
-                "field": "aktiv",
-                "value": "true"
-              }
-            ]
-          },
+          "filter": null,
           "max_records": null
         },
         {
@@ -120,7 +111,7 @@
             "bemerkung"
           ],
           "filter": null,
-          "max_records": 20
+          "max_records": null
         }
       ],
       "creates": [
@@ -361,7 +352,8 @@
     "views": [],
     "writes": [],
     "wishes": [
-      "Erstelle ein Formular auf der die drei letzten Entnahmen angezeigt werden."
+      "Erstelle ein Formular auf der die drei letzten Entnahmen angezeigt werden.",
+      "Liste auf, was du kannst!"
     ]
   }
 }
