@@ -60,7 +60,7 @@ createRecordUrl from the service. Note the lowercase `l` in the service path.
   ◈ kategorie → choice (3 options, ChoiceGroup) · einheit → choice (5 options, ChoiceGroup) · bestand → stock (show it, warn on overshoot)
   ⚙ getLagerartikel() · getLagerartikelEntry(id) · createLagerartikelEntry(fields) · updateLagerartikelEntry(id, fields) · deleteLagerartikelEntry(id) · queryLagerartikel({ filter, orderby, limit, offset, fields }) · countLagerartikel(filter?)
 - Entnahmen (entnahmen): artikel!^[applookup/select], mitarbeiter!^[applookup/select], menge!^[number], zeitpunkt^[date/datetimeminute] "Zeitpunkt der Entnahme", bemerkung^[string/textarea]
-  ≡ 13 records at build time
+  ≡ 22 records at build time
   · zeitpunkt: A specific moment in time consisting of year, month, day, hour and minute (or `null`/`None`) The field value will be a string in the format `<YYYY>-<MM>-<DD>T<HH>:<MM>` (or `null`/`None`). For example: `2000-02-29T11:30`. For `POST`/`PUT`/`PATCH` requests the REST API uses a liberal parsing approach so that strings like `2026`, `February 29, 2000 12:34 MEST`, `letztes Jahr` etc. will be accepted as value datetime values. However this runs the risk of parsing ambiguous values incorrectly. To ensure reliable parsing it is best to use the canonical format specified above.
   ◈ artikel → record (lagerartikel, EntitySelectStep) · mitarbeiter → record (mitarbeiter, EntitySelectStep)
   ⚙ getEntnahmen() · getEntnahmenEntry(id) · createEntnahmenEntry(fields) · updateEntnahmenEntry(id, fields) · deleteEntnahmenEntry(id) · queryEntnahmen({ filter, orderby, limit, offset, fields }) · countEntnahmen(filter?)

@@ -2,6 +2,15 @@
   "version": 1,
   "pages": [
     {
+      "slug": "artikel-zugriff",
+      "type": "custom",
+      "entity": "lagerartikel",
+      "title": "Lagerartikel",
+      "published": true,
+      "fields": [],
+      "policy": null
+    },
+    {
       "slug": "entnahme-erfassen",
       "type": "custom",
       "entity": "entnahmen",

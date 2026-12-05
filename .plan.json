@@ -230,6 +230,84 @@
       "vote": null,
       "entry": null,
       "brief": "# Public page `entnahme-artikel`\nMitarbeiter öffnen den QR-Code-Link eines bestimmten Artikels, sehen nur diesen Artikel mit aktuellem Bestand, wählen ihren Namen, geben die Menge ein und speichern die Entnahme. Zeitpunkt und Bestandsabzug laufen automatisch.\n\n## Your hook — import it, never rebuild what it owns\n`import { useEntnahmeArtikelPage } from '@/lib/journey/pages/EntnahmeArtikel';` — loading through the page's door, the forms, the choices, the links between the records of one send, the key and the device code, computed values, the draft, the send and the sent state are GENERATED from this plan. Write ONLY the surface from the blocks (`PublicShell`, one card or `IntentWizardShell` + `WizardStep` + `StepNav`, `Bound`, `ChoiceGroup`, `ChoiceChecks`, `ListEntries`, `SummaryStep`, `SuccessStep`) and the words. Write NO surface fragment: the declaration comes from the plan.\n- `const page = useEntnahmeArtikelPage({ check });` — `page.state`: loading · unavailable · missing-link · open · sent\n- `entnahmen` — `page.forms.entnahmen`: `<Bound form={…} name=\"…\" />` for `menge`, `bemerkung`\n  - `mitarbeiter`: a choice of `mitarbeiter` — `<ChoiceGroup {...page.pick('entnahmen', 'mitarbeiter')!} />`\n- shows `lagerartikel` (`page.lists.lagerartikel.records`, columns `bezeichnung`, `artikelnummer`, `kategorie`, `bestand`, `einheit`, `lagerort`) — read values with `fieldText(r, key)` from '@/lib/journey'\n- shows `mitarbeiter` (`page.lists.mitarbeiter.records`, columns `vorname`, `nachname`, `berufsgruppe`) — read values with `fieldText(r, key)` from '@/lib/journey'\n- send: `await page.send()` (false = a field is missing, its error stands at the field); after it `page.state === 'sent'`, `page.sent.sent` holds the answers as sent, `page.another()` starts again\n- THE PAGE'S OWN CHECKS — pass `check` (fresh reads before every send; return the sentence that refuses, or null): stock_sufficient `c-entnahme-bestand-artikel` „Von diesem Artikel ist nicht genug auf Lager.“\n- Never call useStepForm, useJourneySubmit, useLiveList, useRecordSearch, createPublicPort, usePublicPage, never import '@/lib/publicClient', never fetch — check-public refuses them next to the hook.\n"
+    },
+    {
+      "slug": "artikel-zugriff",
+      "purpose": "Lagerartikel",
+      "designed": false,
+      "publish": true,
+      "lists": [
+        {
+          "entity": "lagerartikel",
+          "columns": [
+            "bezeichnung",
+            "artikelnummer",
+            "kategorie",
+            "beschreibung",
+            "lagerort",
+            "bestand",
+            "mindestbestand",
+            "einheit",
+            "foto"
+          ],
+          "filter": null,
+          "max_records": null
+        }
+      ],
+      "creates": [],
+      "visitor_fields": [],
+      "page_sets": [],
+      "record_key": {},
+      "editable": {},
+      "edit_own": false,
+      "link_param": null,
+      "door_per_record": null,
+      "vote": null,
+      "entry": null,
+      "brief": "# Public page `artikel-zugriff`\nLagerartikel\n\n## Your hook — import it, never rebuild what it owns\n`import { useArtikelZugriffPage } from '@/lib/journey/pages/ArtikelZugriff';` — loading through the page's door, the forms, the choices, the links between the records of one send, the key and the device code, computed values, the draft, the send and the sent state are GENERATED from this plan. Write ONLY the surface from the blocks (`PublicShell`, one card or `IntentWizardShell` + `WizardStep` + `StepNav`, `Bound`, `ChoiceGroup`, `ChoiceChecks`, `ListEntries`, `SummaryStep`, `SuccessStep`) and the words. Write NO surface fragment: the declaration comes from the plan.\n- `const page = useArtikelZugriffPage();` — `page.state`: loading · unavailable · missing-link · open · sent\n- shows `lagerartikel` (`page.lists.lagerartikel.records`, columns `bezeichnung`, `artikelnummer`, `kategorie`, `beschreibung`, `lagerort`, `bestand`, `mindestbestand`, `einheit`, `foto`) — read values with `fieldText(r, key)` from '@/lib/journey'\n- send: `await page.send()` (false = a field is missing, its error stands at the field); after it `page.state === 'sent'`, `page.sent.sent` holds the answers as sent, `page.another()` starts again\n- Never call useStepForm, useJourneySubmit, useLiveList, useRecordSearch, createPublicPort, usePublicPage, never import '@/lib/publicClient', never fetch — check-public refuses them next to the hook.\n"
+    },
+    {
+      "slug": "entnahmen-uebersicht",
+      "purpose": "Lagerverwalter sehen die drei letzten Entnahmen und können per Button die manuelle Erstellung der Werkzeugausleihen-Excel-Liste starten. Die Datei erscheint danach unter Dateien in der Anwendung.",
+      "designed": true,
+      "publish": true,
+      "lists": [
+        {
+          "entity": "entnahmen",
+          "columns": [
+            "artikel",
+            "mitarbeiter",
+            "menge",
+            "zeitpunkt",
+            "bemerkung"
+          ],
+          "filter": null,
+          "max_records": 3
+        },
+        {
+          "entity": "lagerartikel",
+          "columns": [
+            "bezeichnung"
+          ],
+          "filter": null,
+          "max_records": null
+        }
+      ],
+      "creates": [],
+      "visitor_fields": [],
+      "page_sets": [],
+      "record_key": {},
+      "editable": {},
+      "edit_own": false,
+      "link_param": {
+        "name": "artikel",
+        "entity": "lagerartikel",
+        "label_field": "bezeichnung"
+      },
+      "door_per_record": null,
+      "vote": null,
+      "entry": null,
+      "brief": "# Public page `entnahmen-uebersicht`\nLagerverwalter sehen die drei letzten Entnahmen und können per Button die manuelle Erstellung der Werkzeugausleihen-Excel-Liste starten. Die Datei erscheint danach unter Dateien in der Anwendung.\n\n## Your hook — import it, never rebuild what it owns\n`import { useEntnahmenUebersichtPage } from '@/lib/journey/pages/EntnahmenUebersicht';` — loading through the page's door, the forms, the choices, the links between the records of one send, the key and the device code, computed values, the draft, the send and the sent state are GENERATED from this plan. Write ONLY the surface from the blocks (`PublicShell`, one card or `IntentWizardShell` + `WizardStep` + `StepNav`, `Bound`, `ChoiceGroup`, `ChoiceChecks`, `ListEntries`, `SummaryStep`, `SuccessStep`) and the words. Write NO surface fragment: the declaration comes from the plan.\n- `const page = useEntnahmenUebersichtPage();` — `page.state`: loading · unavailable · missing-link · open · sent\n- shows `entnahmen` (`page.lists.entnahmen.records`, columns `artikel`, `mitarbeiter`, `menge`, `zeitpunkt`, `bemerkung`) — read values with `fieldText(r, key)` from '@/lib/journey'\n- shows `lagerartikel` (`page.lists.lagerartikel.records`, columns `bezeichnung`) — read values with `fieldText(r, key)` from '@/lib/journey'\n- send: `await page.send()` (false = a field is missing, its error stands at the field); after it `page.state === 'sent'`, `page.sent.sent` holds the answers as sent, `page.another()` starts again\n- Never call useStepForm, useJourneySubmit, useLiveList, useRecordSearch, createPublicPort, usePublicPage, never import '@/lib/publicClient', never fetch — check-public refuses them next to the hook.\n"
     }
   ],
   "tools": [
@@ -243,7 +321,7 @@
     },
     {
       "id": "werkzeugausleihen-excel",
-      "purpose": "Erstellt jeden Morgen um 09:00 Uhr sowie bei manuellem Start eine Excel-Liste aller erfassten Werkzeugausleihen."
+      "purpose": "Erstellt bei manuellem Start eine Excel-Liste aller erfassten Werkzeugausleihen und speichert sie als App-Datei unter Dateien. Kann zusätzlich per Zeitplan (täglich 09:00 Uhr) automatisch laufen."
     }
   ],
   "covered_by_platform": [
@@ -282,6 +360,8 @@
     ],
     "views": [],
     "writes": [],
-    "wishes": []
+    "wishes": [
+      "Erstelle ein Formular auf der die drei letzten Entnahmen angezeigt werden."
+    ]
   }
 }
