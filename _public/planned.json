@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "pages": [
+    {
+      "slug": "entnahme-erfassen",
+      "component": "designed/EntnahmeErfassen",
+      "title": "Entnahme erfassen",
+      "endpoints": [
+        {
+          "entity": "lagerartikel",
+          "op": "list",
+          "fields": [
+            "bezeichnung",
+            "artikelnummer",
+            "kategorie",
+            "bestand",
+            "einheit",
+            "lagerort"
+          ]
+        },
+        {
+          "entity": "mitarbeiter",
+          "op": "list",
+          "fields": [
+            "vorname",
+            "nachname",
+            "berufsgruppe"
+          ],
+          "scope": "r.v_aktiv == True",
+          "scope_description": "Aktiv ist „true“"
+        },
+        {
+          "entity": "entnahmen",
+          "op": "list",
+          "fields": [
+            "artikel",
+            "mitarbeiter",
+            "menge",
+            "zeitpunkt",
+            "bemerkung"
+          ],
+          "max_records": 20
+        },
+        {
+          "entity": "entnahmen",
+          "op": "create",
+          "fields": [
+            "artikel",
+            "mitarbeiter",
+            "menge",
+            "bemerkung"
+          ]
+        }
+      ]
+    }
+  ]
+}

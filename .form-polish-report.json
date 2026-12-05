@@ -1,0 +1,28 @@
+{
+  "entities": {
+    "Mitarbeiter": {
+      "placeholders_set": 3,
+      "defaults_keys": [
+        "aktiv"
+      ],
+      "computed_keys": [],
+      "reason": "Reine Stammdaten ohne numerische Felder, daher keine Formeln; nur aktiv ist standardmäßig an."
+    },
+    "Lagerartikel": {
+      "placeholders_set": 6,
+      "defaults_keys": [
+        "einheit"
+      ],
+      "computed_keys": [],
+      "reason": "Reine Stammdaten ohne Datumspaar oder Preis über applookup, daher keine Formel; Einheit startet mit Stück."
+    },
+    "Entnahmen": {
+      "placeholders_set": 5,
+      "defaults_keys": [
+        "menge"
+      ],
+      "computed_keys": [],
+      "reason": "Keine Formel, da es kein Preisfeld und kein Datumspaar gibt und der Bestand nur Zielwert des Lagerartikels ist, ohne Ergebnisfeld in dieser Entnahme."
+    }
+  }
+}

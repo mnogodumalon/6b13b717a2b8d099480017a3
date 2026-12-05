@@ -1,0 +1,28 @@
+{
+  "pages": {
+    "en": {
+      "Aktive Mitarbeiter": "Active Employees",
+      "Alle Artikel liegen über dem Mindestbestand.": "All items are above minimum stock.",
+      "Alle Bestände im grünen Bereich — zuletzt hat {0} {1} entnommen.": "All stock levels are fine — {0} last withdrew {1}.",
+      "Auffüllen": "Restock",
+      "Ausdrucken und im Lager aufhängen — scannen, Menge eingeben, speichern.": "Print out and hang in the warehouse — scan, enter quantity, save.",
+      "Bestand": "Stock",
+      "Bestand auffüllen": "Restock",
+      "Bestand je Kategorie": "Stock by Category",
+      "Entnahmen (7 Tage)": "Withdrawals (7 Days)",
+      "Entnahmen heute": "Withdrawals Today",
+      "Kategorie": "Category",
+      "Letzte Entnahmen": "Recent Withdrawals",
+      "Neuer Artikel": "New Item",
+      "Noch keine Entnahmen — der QR-Code im Lager startet die erste.": "No withdrawals yet — the QR code in the warehouse starts the first one.",
+      "Noch keine Entnahmen — scanne den QR-Code im Lager.": "No withdrawals yet — scan the QR code in the warehouse.",
+      "QR-Code für die Entnahme": "QR Code for Withdrawal",
+      "Unter Mindestbestand": "Below Minimum Stock",
+      "ist ausverkauft — Entnahmen sind nicht mehr möglich.": "is sold out — withdrawals are no longer possible.",
+      "von mind.": "of min.",
+      "{0} ist leer — jetzt auffüllen.": "{0} is empty — restock now.",
+      "{0} liegt unter dem Mindestbestand.": "{0} is below minimum stock."
+    }
+  },
+  "v": 1
+}
