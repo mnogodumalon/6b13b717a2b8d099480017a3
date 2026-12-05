@@ -1,4 +1,19 @@
 {
   "version": 1,
-  "pages": []
+  "pages": [
+    {
+      "slug": "entnahme-erfassen",
+      "type": "custom",
+      "entity": "entnahmen",
+      "title": "Entnahme erfassen",
+      "published": true,
+      "fields": [
+        "artikel",
+        "mitarbeiter",
+        "menge",
+        "bemerkung"
+      ],
+      "policy": null
+    }
+  ]
 }

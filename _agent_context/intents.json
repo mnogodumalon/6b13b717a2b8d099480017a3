@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "flows": [
+    {
+      "path": "/intents/bestand-auffuellen",
+      "label": "Bestand auffüllen",
+      "description": "Artikel wählen und neuen Bestand eintragen",
+      "file": "src/pages/intents/BestandAuffuellenPage.tsx",
+      "summary": "/**\n * Bestand auffüllen — 4-Schritt-Wizard.\n * Steps: 1) Artikel wählen → 2) Neuen Bestand eintragen → 3) Mindestbestand & Lagerort anpassen → 4) Prüfen & speichern.\n * Reads: lagerartikel. Writes: lagerartikel (update: bestand, mindestbestand, lagerort).\n * Composes: IntentWizardShell, EntitySelectStep, Bound, StepNav, SummaryStep, SuccessStep.\n */",
+      "components": [
+        "Bound",
+        "EntitySelectStep",
+        "IntentWizardShell",
+        "StepNav",
+        "SuccessStep",
+        "SummaryStep",
+        "WizardStep"
+      ],
+      "writes": []
+    }
+  ],
+  "unregistered_pages": []
+}

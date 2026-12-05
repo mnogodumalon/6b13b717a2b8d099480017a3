@@ -5,6 +5,11 @@
       "slug": "entnahme-erfassen",
       "component": "designed/EntnahmeErfassen",
       "title": "Entnahme erfassen",
+      "link_param": {
+        "name": "artikel",
+        "entity": "lagerartikel",
+        "label_field": "bezeichnung"
+      },
       "endpoints": [
         {
           "entity": "lagerartikel",
@@ -50,6 +55,35 @@
             "menge",
             "bemerkung"
           ]
+        }
+      ]
+    },
+    {
+      "slug": "artikel-zugriff",
+      "component": "ArtikelZugriff",
+      "title": "Lagerartikel",
+      "link_param": {
+        "name": "artikelId",
+        "entity": "lagerartikel",
+        "label_field": "bezeichnung",
+        "secondary_field": "artikelnummer"
+      },
+      "endpoints": [
+        {
+          "entity": "lagerartikel",
+          "op": "list",
+          "fields": [
+            "bezeichnung",
+            "artikelnummer",
+            "kategorie",
+            "beschreibung",
+            "lagerort",
+            "bestand",
+            "mindestbestand",
+            "einheit",
+            "foto"
+          ],
+          "max_records": 500
         }
       ]
     }
